@@ -1,3 +1,4 @@
+//Despues
 // 1. Interfaz común (El contrato)
 public interface EstrategiaPenalizacion {
     double calcularMulta(int diasRetraso);
