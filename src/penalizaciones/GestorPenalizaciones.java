@@ -1,3 +1,4 @@
+//Antes
 public class GestorPenalizaciones {
     public double evaluarSancion(String tipoUsuario, int diasRetraso) {
         if (diasRetraso <= 0) {
