@@ -40,3 +40,4 @@ public class GestorPenalizaciones {
         return estrategia.calcularMulta(diasRetraso);
     }
 }
+if (this.estrategia == null)
