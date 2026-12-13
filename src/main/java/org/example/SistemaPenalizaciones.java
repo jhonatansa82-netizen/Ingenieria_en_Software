@@ -36,7 +36,18 @@ class PenalizacionEspecial implements EstrategiaPenalizacion {
     }
 }
 
-// 5. Factory Method para desacoplar la creación
+// 5. Estrategia Investigador (7 días de gracia, luego $20 por día)
+class PenalizacionInvestigador implements EstrategiaPenalizacion {
+    private static final int DIAS_GRACIA_INV = 7;
+    private static final double TARIFA_DIARIA_INV = 20.0;
+
+    @Override
+    public double calcularMulta(int diasRetraso) {
+        return (diasRetraso > DIAS_GRACIA_INV) ? (diasRetraso - DIAS_GRACIA_INV) * TARIFA_DIARIA_INV : 0.0;
+    }
+}
+
+// 6. Factory Method para desacoplar la creación
 class FabricaEstrategiaPenalizacion {
     public static EstrategiaPenalizacion obtenerEstrategia(String tipoPerfil) {
         if (tipoPerfil == null || tipoPerfil.trim().isEmpty()) {
@@ -49,13 +60,15 @@ class FabricaEstrategiaPenalizacion {
                 return new PenalizacionDocente();
             case "ESPECIAL":
                 return new PenalizacionEspecial();
+            case "INVESTIGADOR":
+                return new PenalizacionInvestigador();
             default:
                 throw new IllegalArgumentException("Tipo de perfil no soportado: " + tipoPerfil);
         }
     }
 }
 
-// 6. Clase Contexto Evolucionada
+// 7. Clase Contexto Evolucionada
 public class SistemaPenalizaciones {
     private EstrategiaPenalizacion estrategia;
 
@@ -74,3 +87,5 @@ public class SistemaPenalizaciones {
         return estrategia.calcularMulta(diasRetraso);
     }
 }
+
+
