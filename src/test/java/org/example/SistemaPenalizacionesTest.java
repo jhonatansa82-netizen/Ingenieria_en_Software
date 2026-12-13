@@ -54,4 +54,14 @@ class SistemaPenalizacionesTest {
 
         assertThrows(IllegalArgumentException.class, () -> gestor.configurarPorPerfil("INVITADO"));
     }
+
+        @Test
+    void cp07_validacionAutomaticaCIPerfilInvestigador() {
+        SistemaPenalizaciones gestor = new SistemaPenalizaciones();
+        gestor.configurarPorPerfil("INVESTIGADOR");
+        assertEquals(0.0, gestor.evaluarSancion(7));  // Dentro de los 7 días de gracia
+        assertEquals(40.0, gestor.evaluarSancion(9)); // 2 días excedentes * $20
+    }
+
 }
+
