@@ -1,0 +1,26 @@
+name: CI - Validación Automática Sistema Biblioteca
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Compilación y Pruebas Unitarias JUnit 5
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Obtener código del repositorio (Checkout)
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar entorno Java JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: 3. Compilar proyecto y ejecutar pruebas automatizadas
+        run: mvn -B test --file pom.xml
