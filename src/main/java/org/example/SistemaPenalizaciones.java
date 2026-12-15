@@ -47,7 +47,17 @@ class PenalizacionInvestigador implements EstrategiaPenalizacion {
     }
 }
 
-// 6. Factory Method para desacoplar la creación
+// 6. Estrategia Becario (Tarifa social reducida a $25 por día)
+class PenalizacionBecario implements EstrategiaPenalizacion {
+    private static final double TARIFA_DIARIA_BECARIO = 25.0;
+
+    @Override
+    public double calcularMulta(int diasRetraso) {
+        return (diasRetraso > 0) ? diasRetraso * TARIFA_DIARIA_BECARIO : 0.0;
+    }
+}
+
+// 7. Factory Method para desacoplar la creación
 class FabricaEstrategiaPenalizacion {
     public static EstrategiaPenalizacion obtenerEstrategia(String tipoPerfil) {
         if (tipoPerfil == null || tipoPerfil.trim().isEmpty()) {
@@ -62,13 +72,15 @@ class FabricaEstrategiaPenalizacion {
                 return new PenalizacionEspecial();
             case "INVESTIGADOR":
                 return new PenalizacionInvestigador();
+            case "BECARIO":
+                return new PenalizacionBecario();
             default:
                 throw new IllegalArgumentException("Tipo de perfil no soportado: " + tipoPerfil);
         }
     }
 }
 
-// 7. Clase Contexto Evolucionada
+// 8. Clase Contexto Evolucionada
 public class SistemaPenalizaciones {
     private EstrategiaPenalizacion estrategia;
 
@@ -87,5 +99,6 @@ public class SistemaPenalizaciones {
         return estrategia.calcularMulta(diasRetraso);
     }
 }
+
 
 
