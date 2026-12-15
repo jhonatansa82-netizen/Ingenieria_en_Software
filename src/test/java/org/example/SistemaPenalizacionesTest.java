@@ -63,5 +63,12 @@ class SistemaPenalizacionesTest {
         assertEquals(40.0, gestor.evaluarSancion(9)); // 2 días excedentes * $20
     }
 
+        @Test
+    void cp08_gestionConfiguracionPerfilBecario() {
+        SistemaPenalizaciones gestor = new SistemaPenalizaciones();
+        gestor.configurarPorPerfil("BECARIO");
+        assertEquals(100.0, gestor.evaluarSancion(4)); // 4 días * $25.0 = $100.0
+    }
+
 }
 
