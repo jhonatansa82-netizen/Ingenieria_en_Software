@@ -1,5 +1,7 @@
 package org.example;
 
+import java.util.Map;
+
 // 1. Interfaz Strategy
 interface EstrategiaPenalizacion {
     double calcularMulta(int diasRetraso);
@@ -57,26 +59,25 @@ class PenalizacionBecario implements EstrategiaPenalizacion {
     }
 }
 
-// 7. Factory Method para desacoplar la creación
+// 7. Factory Method OPTIMIZADO (Caché de instancias / Flyweight)
 class FabricaEstrategiaPenalizacion {
+    private static final Map<String, EstrategiaPenalizacion> CACHE_ESTRATEGIAS = Map.of(
+        "ESTANDAR", new PenalizacionEstandar(),
+        "DOCENTE", new PenalizacionDocente(),
+        "ESPECIAL", new PenalizacionEspecial(),
+        "INVESTIGADOR", new PenalizacionInvestigador(),
+        "BECARIO", new PenalizacionBecario()
+    );
+
     public static EstrategiaPenalizacion obtenerEstrategia(String tipoPerfil) {
         if (tipoPerfil == null || tipoPerfil.trim().isEmpty()) {
             throw new IllegalArgumentException("El tipo de perfil no puede ser nulo o vacío.");
         }
-        switch (tipoPerfil.toUpperCase()) {
-            case "ESTANDAR":
-                return new PenalizacionEstandar();
-            case "DOCENTE":
-                return new PenalizacionDocente();
-            case "ESPECIAL":
-                return new PenalizacionEspecial();
-            case "INVESTIGADOR":
-                return new PenalizacionInvestigador();
-            case "BECARIO":
-                return new PenalizacionBecario();
-            default:
-                throw new IllegalArgumentException("Tipo de perfil no soportado: " + tipoPerfil);
+        EstrategiaPenalizacion estrategia = CACHE_ESTRATEGIAS.get(tipoPerfil.toUpperCase());
+        if (estrategia == null) {
+            throw new IllegalArgumentException("Tipo de perfil no soportado: " + tipoPerfil);
         }
+        return estrategia;
     }
 }
 
